@@ -5,6 +5,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from cofe.models import MenuItem, Category
 from cofe.serializers import MenuItemSerializer, MenuItemListSerializer, CategorySerializer
+from django.http import JsonResponse
+from django.urls import get_resolver
+
 
 
 # Create your views here.
@@ -24,6 +27,10 @@ class MenuItemListAPIView(APIView):
         serializer = MenuItemListSerializer(queryset, many=True)
         return Response(serializer.data)
 
+    def all_urls(request):
+        url_patterns = get_resolver().url_patterns
+        urls = [str(pattern.pattern) for pattern in url_patterns]
+        return JsonResponse(urls, safe=False)
 
 
 
@@ -133,6 +140,9 @@ class CategoryDetailUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
 class MenuItemModelViewSet(viewsets.ModelViewSet):
     queryset = MenuItem.objects.all()
     serializer_class = MenuItemSerializer
+
+
+
 
 
 
