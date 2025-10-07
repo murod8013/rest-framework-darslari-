@@ -19,6 +19,15 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+<<<<<<< HEAD
     path('', include('cofe.urls')),  # asosiy rootga appni ulash
+=======
+
+    path('api/v1/', include ([
+        path ('cofe/' , include('cofe.urls')),
+        path('account/', include('account.urls')),
+
+    ]) )
+>>>>>>> 052f766 (Lokal o'zgarishlar saqlandi)
 ]
 
